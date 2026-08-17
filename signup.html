@@ -277,13 +277,15 @@
 <h2 class="text-headline-md font-headline-md text-on-surface mb-xs">Create Account</h2>
 <p class="text-body-md font-body-md text-on-surface-variant">Register to access the enterprise dashboard.</p>
 </div>
-<form class="space-y-md">
+<form id="signup-form" class="space-y-md">
+<!-- Status banner -->
+<div id="signup-banner" class="hidden p-3 rounded-lg text-xs flex items-center gap-2"></div>
 <!-- Full Name -->
 <div>
 <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs" for="fullName">FULL NAME</label>
 <div class="relative">
 <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">person</span>
-<input class="input-glass w-full rounded-lg py-sm pl-10 pr-sm text-on-surface placeholder:text-on-surface-variant/50 font-body-md focus:ring-0" id="fullName" placeholder="John Doe" type="text"/>
+<input class="input-glass w-full rounded-lg py-sm pl-10 pr-sm text-on-surface placeholder:text-on-surface-variant/50 font-body-md focus:ring-0" id="fullName" placeholder="John Doe" type="text" required/>
 </div>
 </div>
 <!-- Work Email -->
@@ -291,7 +293,7 @@
 <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs" for="email">WORK EMAIL</label>
 <div class="relative">
 <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">mail</span>
-<input class="input-glass w-full rounded-lg py-sm pl-10 pr-sm text-on-surface placeholder:text-on-surface-variant/50 font-body-md focus:ring-0" id="email" placeholder="name@company.com" type="email"/>
+<input class="input-glass w-full rounded-lg py-sm pl-10 pr-sm text-on-surface placeholder:text-on-surface-variant/50 font-body-md focus:ring-0" id="email" placeholder="name@company.com" type="email" required/>
 </div>
 </div>
 <!-- Password -->
@@ -299,8 +301,8 @@
 <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs" for="password">PASSWORD</label>
 <div class="relative">
 <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">lock</span>
-<input class="input-glass w-full rounded-lg py-sm pl-10 pr-10 text-on-surface placeholder:text-on-surface-variant/50 font-body-md focus:ring-0" id="password" placeholder="••••••••" type="password"/>
-<button class="absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<input class="input-glass w-full rounded-lg py-sm pl-10 pr-10 text-on-surface placeholder:text-on-surface-variant/50 font-body-md focus:ring-0" id="password" placeholder="••••••••" type="password" required minlength="6"/>
+<button class="absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface transition-colors" id="toggle-pw" type="button">
 <span class="material-symbols-outlined text-[20px]">visibility_off</span>
 </button>
 </div>
@@ -308,28 +310,88 @@
 <div class="mt-sm">
 <div class="flex justify-between items-center mb-xs">
 <span class="text-label-sm font-label-sm text-on-surface-variant">Password Strength</span>
-<span class="text-label-sm font-label-sm text-secondary">Strong</span>
+<span id="pw-strength-label" class="text-label-sm font-label-sm text-on-surface-variant">—</span>
 </div>
 <div class="flex gap-1 h-1 w-full rounded-full overflow-hidden bg-surface-container-high">
-<div class="w-1/4 bg-secondary"></div>
-<div class="w-1/4 bg-secondary"></div>
-<div class="w-1/4 bg-secondary"></div>
-<div class="w-1/4 bg-surface-container-highest"></div>
+<div id="pw-bar-1" class="w-1/4 bg-surface-container-highest transition-colors"></div>
+<div id="pw-bar-2" class="w-1/4 bg-surface-container-highest transition-colors"></div>
+<div id="pw-bar-3" class="w-1/4 bg-surface-container-highest transition-colors"></div>
+<div id="pw-bar-4" class="w-1/4 bg-surface-container-highest transition-colors"></div>
 </div>
 </div>
 </div>
 <!-- Submit Button -->
-<button class="btn-primary w-full rounded-lg py-sm px-md text-label-md font-label-md flex items-center justify-center gap-xs mt-lg" type="button">
-                    Sign Up
-                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+<button id="signup-btn" class="btn-primary w-full rounded-lg py-sm px-md text-label-md font-label-md flex items-center justify-center gap-xs mt-lg" type="submit">
+    Sign Up
+    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </button>
 </form>
 <div class="mt-lg text-center border-t border-outline-variant/30 pt-md">
 <p class="text-body-md font-body-md text-on-surface-variant">
-                    Already have an account? 
-                    <a class="text-primary hover:text-primary-fixed transition-colors underline decoration-primary/30 underline-offset-4" href="#">Sign in</a>
+    Already have an account?
+    <a class="text-primary hover:text-primary-fixed transition-colors underline decoration-primary/30 underline-offset-4" href="signin.html">Sign in</a>
 </p>
 </div>
 </div>
 </div>
+
+<script>
+    // Password strength meter
+    const pwInput = document.getElementById('password');
+    const bars = [1,2,3,4].map(i => document.getElementById('pw-bar-' + i));
+    const strengthLabel = document.getElementById('pw-strength-label');
+
+    pwInput.addEventListener('input', () => {
+        const v = pwInput.value;
+        let score = 0;
+        if (v.length >= 6) score++;
+        if (v.length >= 10) score++;
+        if (/[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
+        if (/[^A-Za-z0-9]/.test(v)) score++;
+        const colors = ['bg-error','bg-amber-400','bg-secondary-fixed','bg-secondary'];
+        const lbls   = ['Weak','Fair','Good','Strong'];
+        const txtCol  = ['text-error','text-amber-400','text-secondary-fixed','text-secondary'];
+        bars.forEach((b, i) => {
+            b.className = 'w-1/4 transition-colors ' + (i < score ? colors[score-1] : 'bg-surface-container-highest');
+        });
+        strengthLabel.textContent = score > 0 ? lbls[score-1] : '—';
+        strengthLabel.className = 'text-label-sm font-label-sm ' + (score > 0 ? txtCol[score-1] : 'text-on-surface-variant');
+    });
+
+    // Toggle password visibility
+    document.getElementById('toggle-pw').addEventListener('click', () => {
+        const hidden = pwInput.type === 'password';
+        pwInput.type = hidden ? 'text' : 'password';
+        document.querySelector('#toggle-pw .material-symbols-outlined').textContent = hidden ? 'visibility' : 'visibility_off';
+    });
+
+    // Form submit → Supabase signUp
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById('fullName').value.trim();
+        const email    = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const btn      = document.getElementById('signup-btn');
+        const banner   = document.getElementById('signup-banner');
+        const origHTML = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML = '<span class="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span><span>Creating account...</span>';
+
+        try {
+            if (window.InvSyncDB) {
+                await window.InvSyncDB.signUp(email, password, { full_name: fullName, role: localStorage.getItem('invsync_role') || 'admin' });
+            }
+            banner.className = 'p-3 rounded-lg text-xs flex items-center gap-2 bg-secondary/10 border border-secondary/30 text-secondary';
+            banner.innerHTML = '<span class="material-symbols-outlined text-sm">check_circle</span><span>Account created! Check your email to confirm, then <a href="signin.html" class="underline font-bold">sign in</a>.</span>';
+            banner.classList.remove('hidden');
+        } catch (err) {
+            banner.className = 'p-3 rounded-lg text-xs flex items-center gap-2 bg-error-container/20 border border-error/40 text-error';
+            banner.innerHTML = '<span class="material-symbols-outlined text-sm">error</span><span>' + (err.message || 'Sign up failed. Please try again.') + '</span>';
+            banner.classList.remove('hidden');
+        }
+        btn.disabled = false;
+        btn.innerHTML = origHTML;
+    });
+</script>
 </body></html>
