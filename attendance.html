@@ -526,4 +526,57 @@
 </div>
 </main>
 </div>
+
+<script>
+    async function loadLiveAttendance() {
+        if (!window.InvSyncDB) return;
+        const tbody = document.querySelector('tbody');
+        if (!tbody) return;
+
+        try {
+            const records = await window.InvSyncDB.getAttendance();
+            if (!records || records.length === 0) return;
+
+            let rowsHTML = '';
+            records.forEach(rec => {
+                const statusBadge = rec.status === 'Present' 
+                    ? 'bg-primary/20 text-primary border-primary/30' 
+                    : rec.status === 'Late' 
+                    ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' 
+                    : 'bg-error/20 text-error border-error/30';
+
+                const initials = rec.employee_name ? rec.employee_name.split(' ').map(n => n[0]).join('').substring(0, 2) : 'EM';
+
+                rowsHTML += `
+                    <tr class="border-b border-outline-variant/20 hover:bg-surface-container/30 transition-colors">
+                        <td class="py-3 px-md">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-primary-container/30 border border-primary/40 flex items-center justify-center text-xs font-bold text-primary">
+                                    ${initials}
+                                </div>
+                                <div>
+                                    <div class="text-label-md font-label-md text-on-surface font-semibold">${rec.employee_name}</div>
+                                    <div class="text-label-sm font-label-sm text-on-surface-variant">${rec.department || 'Operations'} • ${rec.employee_role || 'Staff'}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3 px-md font-label-md text-on-surface">${rec.check_in || '08:45 AM'}</td>
+                        <td class="py-3 px-md font-label-md text-on-surface-variant">${rec.check_out || '--:--'}</td>
+                        <td class="py-3 px-md text-label-md font-label-md text-on-surface-variant">${rec.location || 'HQ Office'}</td>
+                        <td class="py-3 px-md">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-label-sm ${statusBadge} border">
+                                ${rec.status}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = rowsHTML;
+        } catch (err) {
+            console.error('[InvSync] Attendance load error:', err);
+        }
+    }
+
+    setTimeout(loadLiveAttendance, 300);
+</script>
 </body></html>

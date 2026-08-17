@@ -1,6 +1,6 @@
 /**
  * InvSync Pro - Universal Navigation & App Router
- * Lumina Enterprise Design System
+ * Lumina Enterprise Design System with Supabase Cloud Integration
  */
 
 (function () {
@@ -71,14 +71,17 @@
 
   function initApp() {
     ensureIcons();
+    ensureSupabaseSDK();
     if (isAuthPage) {
       initAuthPageNav();
     } else {
       initDashboardNav();
     }
     initCommandPalette();
+    initSupabaseModal();
     initGlobalShortcuts();
     wireInteractiveLinks();
+    updateUserDisplay();
   }
 
   function ensureIcons() {
@@ -87,6 +90,26 @@
       link.rel = 'stylesheet';
       link.href = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap';
       document.head.appendChild(link);
+    }
+  }
+
+  function ensureSupabaseSDK() {
+    if (!window.supabase) {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      s.onload = () => {
+        if (!document.querySelector('script[src*="supabase/config.js"]')) {
+          const cfg = document.createElement('script');
+          cfg.src = 'supabase/config.js';
+          cfg.onload = () => {
+            const clt = document.createElement('script');
+            clt.src = 'supabase/client.js';
+            document.head.appendChild(clt);
+          };
+          document.head.appendChild(cfg);
+        }
+      };
+      document.head.appendChild(s);
     }
   }
 
@@ -99,7 +122,6 @@
   }
 
   function renderSidebar() {
-    // Remove existing hardcoded sidebar nav if present
     const existingNavs = document.querySelectorAll('nav.fixed, nav.w-\\[260px\\], aside');
     existingNavs.forEach(n => {
       if (n.classList.contains('w-[260px]') || n.classList.contains('left-0') || n.tagName === 'ASIDE') {
@@ -107,7 +129,6 @@
       }
     });
 
-    // Create Mobile Overlay
     let overlay = document.getElementById('inv-mobile-overlay');
     if (!overlay) {
       overlay = document.createElement('div');
@@ -116,10 +137,8 @@
       overlay.addEventListener('click', () => toggleMobileSidebar(false));
     }
 
-    // Build Modern Sidebar HTML
     let navSectionsHTML = '';
     APP_PAGES.forEach((section) => {
-      // Sidebar shows main pages
       const visibleItems = section.items.filter(item => !['signup.html', 'forgotpassword.html', 'resetpassword.html', 'selectrole.html'].includes(item.file));
       if (visibleItems.length === 0) return;
 
@@ -143,6 +162,8 @@
       navSectionsHTML += `</div>`;
     });
 
+    const isConnected = window.INVSYNC_SUPABASE_CONFIG && window.INVSYNC_SUPABASE_CONFIG.isConfigured;
+
     const sidebarHTML = `
       <aside id="inv-sidebar" class="fixed left-0 top-0 h-screen w-[260px] bg-surface dark:bg-surface border-r border-outline-variant/30 flex flex-col z-50 transition-all duration-300" style="background: #121414;">
         <!-- Brand Header -->
@@ -162,13 +183,22 @@
         </div>
 
         <!-- Quick Action / Command Palette Trigger -->
-        <div class="px-3 pt-4 pb-2">
-          <button id="inv-quick-search-btn" class="w-full bg-surface-container hover:bg-surface-container-high border border-white/10 hover:border-primary/40 text-on-surface-variant hover:text-on-surface text-label-md py-2.5 px-3 rounded-lg flex items-center justify-between transition-all group">
+        <div class="px-3 pt-4 pb-2 space-y-2">
+          <button id="inv-quick-search-btn" class="w-full bg-surface-container hover:bg-surface-container-high border border-white/10 hover:border-primary/40 text-on-surface-variant hover:text-on-surface text-label-md py-2 px-3 rounded-lg flex items-center justify-between transition-all group">
             <div class="flex items-center gap-2">
               <span class="material-symbols-outlined text-primary text-[18px] group-hover:scale-110 transition-transform">search</span>
               <span class="text-xs">Quick Search...</span>
             </div>
             <kbd class="text-[10px] font-label-sm bg-black/40 border border-white/10 px-1.5 py-0.5 rounded text-outline group-hover:text-primary">Ctrl K</kbd>
+          </button>
+
+          <!-- Supabase Status Badge -->
+          <button id="inv-sidebar-sb-badge" class="w-full inv-sb-badge ${isConnected ? 'connected' : 'demo'} flex items-center justify-between py-1.5 px-3">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full ${isConnected ? 'bg-secondary animate-pulse' : 'bg-primary'}"></span>
+              <span class="text-[11px]">${isConnected ? 'Supabase Connected' : 'Connect Supabase'}</span>
+            </div>
+            <span class="material-symbols-outlined text-[14px]">tune</span>
           </button>
         </div>
 
@@ -181,12 +211,12 @@
         <div class="p-3 border-t border-white/5 bg-surface-container-lowest/50">
           <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-white/[0.03] border border-white/5">
             <a href="profile.html" class="flex items-center gap-2.5 min-w-0 hover:opacity-80 transition-opacity">
-              <div class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-primary font-bold text-xs">
+              <div id="inv-user-avatar" class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-primary font-bold text-xs">
                 AR
               </div>
               <div class="min-w-0">
-                <div class="text-xs font-semibold text-on-surface truncate">Alex Rivera</div>
-                <div class="text-[10px] font-label-sm text-secondary truncate">● System Admin</div>
+                <div id="inv-user-name" class="text-xs font-semibold text-on-surface truncate">Alex Rivera</div>
+                <div id="inv-user-role" class="text-[10px] font-label-sm text-secondary truncate">● System Admin</div>
               </div>
             </a>
             <a href="index.html" class="text-error hover:bg-error/10 p-1.5 rounded-lg transition-colors" title="Switch Role / Sign Out">
@@ -207,6 +237,9 @@
 
     const searchBtn = document.getElementById('inv-quick-search-btn');
     if (searchBtn) searchBtn.addEventListener('click', () => openCommandPalette());
+
+    const sbBadge = document.getElementById('inv-sidebar-sb-badge');
+    if (sbBadge) sbBadge.addEventListener('click', () => openSupabaseModal());
   }
 
   function enhanceHeader() {
@@ -247,20 +280,31 @@
       rightContainer.classList.add('flex', 'items-center', 'gap-3');
     }
 
+    // Add Universal Page Switcher Dropdown in Header
     if (!document.getElementById('inv-page-switcher-wrapper')) {
+      const isConnected = window.INVSYNC_SUPABASE_CONFIG && window.INVSYNC_SUPABASE_CONFIG.isConfigured;
       const switcherHTML = `
-        <div id="inv-page-switcher-wrapper" class="relative">
-          <button id="inv-page-switcher-btn" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-white/10 hover:border-primary/40 text-on-surface hover:text-primary transition-all text-xs font-label-md">
-            <span class="material-symbols-outlined text-primary text-[18px]">layers</span>
-            <span class="hidden sm:inline">Jump to Page</span>
-            <span class="material-symbols-outlined text-[14px]">expand_more</span>
+        <div id="inv-page-switcher-wrapper" class="flex items-center gap-2">
+          <!-- Header Supabase Badge -->
+          <button id="inv-header-sb-badge" class="hidden sm:inline-flex inv-sb-badge ${isConnected ? 'connected' : 'demo'}" title="Supabase Database Status">
+            <span class="w-1.5 h-1.5 rounded-full ${isConnected ? 'bg-secondary' : 'bg-primary'}"></span>
+            <span>${isConnected ? 'Supabase Live' : 'Demo DB'}</span>
           </button>
-          <div id="inv-page-switcher-dropdown" class="inv-dropdown-menu">
-            <div class="px-3 py-2 text-[11px] font-label-sm text-outline uppercase tracking-wider border-b border-white/10 mb-1 flex justify-between items-center">
-              <span>All Webapp Pages</span>
-              <span class="text-[10px] text-secondary">14 Pages</span>
+
+          <!-- Jump To Page Button -->
+          <div class="relative">
+            <button id="inv-page-switcher-btn" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-white/10 hover:border-primary/40 text-on-surface hover:text-primary transition-all text-xs font-label-md">
+              <span class="material-symbols-outlined text-primary text-[18px]">layers</span>
+              <span class="hidden sm:inline">Jump to Page</span>
+              <span class="material-symbols-outlined text-[14px]">expand_more</span>
+            </button>
+            <div id="inv-page-switcher-dropdown" class="inv-dropdown-menu">
+              <div class="px-3 py-2 text-[11px] font-label-sm text-outline uppercase tracking-wider border-b border-white/10 mb-1 flex justify-between items-center">
+                <span>All Webapp Pages</span>
+                <span class="text-[10px] text-secondary">14 Pages</span>
+              </div>
+              ${generatePageSwitcherItems()}
             </div>
-            ${generatePageSwitcherItems()}
           </div>
         </div>
       `;
@@ -279,6 +323,11 @@
             switcherDropdown.classList.remove('show');
           }
         });
+      }
+
+      const headerSbBadge = document.getElementById('inv-header-sb-badge');
+      if (headerSbBadge) {
+        headerSbBadge.addEventListener('click', () => openSupabaseModal());
       }
     }
   }
@@ -343,6 +392,11 @@
         <span class="text-white/20">|</span>
         <span class="text-[11px] font-label-sm text-outline">${pageTitle}</span>
         <span class="text-white/20">|</span>
+        <button id="inv-auth-sb-btn" class="inv-sb-badge text-[10px] px-2 py-0.5" title="Configure Supabase Database">
+          <span class="material-symbols-outlined text-[12px] text-secondary">database</span>
+          <span>Database</span>
+        </button>
+        <span class="text-white/20">|</span>
         <div class="relative">
           <button id="inv-auth-switcher-btn" class="flex items-center gap-1 text-[11px] font-label-md text-secondary hover:underline cursor-pointer">
             <span>Jump to App</span>
@@ -373,6 +427,147 @@
         }
       });
     }
+
+    const sbBtn = document.getElementById('inv-auth-sb-btn');
+    if (sbBtn) sbBtn.addEventListener('click', () => openSupabaseModal());
+  }
+
+  /* ==========================================================================
+     SUPABASE CONNECTION MODAL
+     ========================================================================== */
+  function initSupabaseModal() {
+    if (document.getElementById('inv-supabase-modal')) return;
+
+    const savedUrl = localStorage.getItem('invsync_supabase_url') || '';
+    const savedKey = localStorage.getItem('invsync_supabase_key') || '';
+
+    const modalHTML = `
+      <div id="inv-supabase-modal">
+        <div class="inv-sb-modal-box">
+          <!-- Modal Header -->
+          <div class="flex items-center justify-between p-5 border-b border-white/10 bg-surface-container">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+                <span class="material-symbols-outlined text-xl">database</span>
+              </div>
+              <div>
+                <h3 class="text-headline-md text-base font-bold text-on-surface">Supabase Cloud Connection</h3>
+                <p class="text-xs text-outline">PostgreSQL Database & Authentication</p>
+              </div>
+            </div>
+            <button id="inv-sb-close-btn" class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg">
+              <span class="material-symbols-outlined text-lg">close</span>
+            </button>
+          </div>
+
+          <!-- Modal Body -->
+          <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto inv-nav-scroll">
+            <p class="text-xs text-on-surface-variant leading-relaxed">
+              Connect your Supabase project by entering your <strong>Project URL</strong> and <strong>Anon Public Key</strong> (found in your Supabase Dashboard under <em>Project Settings &gt; API</em>).
+            </p>
+
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-label-md text-on-surface-variant mb-1">Project URL</label>
+                <input 
+                  type="url" 
+                  id="inv-sb-url-input" 
+                  value="${savedUrl}" 
+                  placeholder="https://your-project.supabase.co" 
+                  class="w-full bg-black/40 border border-outline-variant focus:border-primary rounded-lg px-3 py-2 text-xs text-on-surface placeholder:text-outline/60 outline-none"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-label-md text-on-surface-variant mb-1">Anon Public Key</label>
+                <textarea 
+                  id="inv-sb-key-input" 
+                  rows="3" 
+                  placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." 
+                  class="w-full bg-black/40 border border-outline-variant focus:border-primary rounded-lg px-3 py-2 text-xs text-on-surface font-mono placeholder:text-outline/60 outline-none"
+                >${savedKey}</textarea>
+              </div>
+            </div>
+
+            <!-- SQL Schema Tip -->
+            <div class="p-3 rounded-lg bg-surface-container border border-white/5 space-y-2">
+              <div class="flex items-center gap-2 text-xs font-semibold text-secondary">
+                <span class="material-symbols-outlined text-sm">code</span>
+                <span>Database Schema Ready</span>
+              </div>
+              <p class="text-[11px] text-outline leading-normal">
+                Execute the pre-configured <code class="text-primary">supabase/schema.sql</code> script in your Supabase SQL Editor to set up all tables, RLS policies, and triggers automatically.
+              </p>
+            </div>
+          </div>
+
+          <!-- Modal Footer -->
+          <div class="flex items-center justify-between p-4 border-t border-white/10 bg-surface-container-lowest">
+            <button id="inv-sb-clear-btn" class="text-xs text-error hover:underline">
+              Clear &amp; Use Demo
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="inv-sb-cancel-btn" class="px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5 text-xs text-on-surface-variant">
+                Cancel
+              </button>
+              <button id="inv-sb-save-btn" class="px-4 py-1.5 rounded-lg bg-primary text-on-primary font-bold text-xs hover:shadow-[0_0_15px_rgba(211,187,255,0.4)] transition-all flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">check</span>
+                <span>Save &amp; Connect</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+    const modal = document.getElementById('inv-supabase-modal');
+    const closeBtn = document.getElementById('inv-sb-close-btn');
+    const cancelBtn = document.getElementById('inv-sb-cancel-btn');
+    const clearBtn = document.getElementById('inv-sb-clear-btn');
+    const saveBtn = document.getElementById('inv-sb-save-btn');
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeSupabaseModal();
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeSupabaseModal);
+    if (cancelBtn) cancelBtn.addEventListener('click', closeSupabaseModal);
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        if (window.InvSyncDB) {
+          window.InvSyncDB.saveCredentials('', '');
+        }
+        document.getElementById('inv-sb-url-input').value = '';
+        document.getElementById('inv-sb-key-input').value = '';
+        closeSupabaseModal();
+        window.location.reload();
+      });
+    }
+
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        const url = document.getElementById('inv-sb-url-input').value.trim();
+        const key = document.getElementById('inv-sb-key-input').value.trim();
+        if (window.InvSyncDB) {
+          window.InvSyncDB.saveCredentials(url, key);
+        }
+        closeSupabaseModal();
+        window.location.reload();
+      });
+    }
+  }
+
+  function openSupabaseModal() {
+    const modal = document.getElementById('inv-supabase-modal');
+    if (modal) modal.classList.add('open');
+  }
+
+  function closeSupabaseModal() {
+    const modal = document.getElementById('inv-supabase-modal');
+    if (modal) modal.classList.remove('open');
   }
 
   /* ==========================================================================
@@ -556,11 +751,29 @@
     });
   }
 
+  function updateUserDisplay() {
+    const role = localStorage.getItem('invsync_role') || 'admin';
+    const userRoleEl = document.getElementById('inv-user-role');
+    const userNameEl = document.getElementById('inv-user-name');
+    const userAvatarEl = document.getElementById('inv-user-avatar');
+
+    if (userNameEl && userRoleEl && userAvatarEl) {
+      if (role === 'employee') {
+        userNameEl.textContent = 'Alex Rivera';
+        userRoleEl.textContent = '● Lead Architect';
+        userAvatarEl.textContent = 'AR';
+      } else {
+        userNameEl.textContent = 'Administrator';
+        userRoleEl.textContent = '● System Admin';
+        userAvatarEl.textContent = 'AD';
+      }
+    }
+  }
+
   /* ==========================================================================
      INTER-PAGE ACTION & BUTTON WIRING (Auth, Setup, Invoices)
      ========================================================================== */
   function wireInteractiveLinks() {
-    // 1. Select Role Page (index.html or selectrole.html)
     if (currentFile === 'index.html' || currentFile === 'selectrole.html') {
       const continueBtn = document.getElementById('continue-btn') ||
         Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Continue') || b.textContent.includes('Proceed'));
@@ -573,7 +786,6 @@
       }
     }
 
-    // 2. Sign In Page
     if (currentFile === 'signin.html') {
       const forgotLink = document.querySelector('a[href*="forgotpassword"], a:contains("Forgot password")') ||
         Array.from(document.querySelectorAll('a')).find(a => a.textContent.includes('Forgot password'));
@@ -583,7 +795,6 @@
       if (createLink) createLink.href = 'signup.html';
     }
 
-    // 3. Sign Up Page
     if (currentFile === 'signup.html') {
       const signinLink = Array.from(document.querySelectorAll('a')).find(a => a.textContent.includes('Sign in') || a.textContent.includes('Log in'));
       if (signinLink) signinLink.href = 'signin.html';
@@ -591,14 +802,27 @@
       const submitBtn = document.querySelector('button[type="submit"], button.btn-primary') ||
         Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Create') || b.textContent.includes('Sign Up'));
       if (submitBtn) {
-        submitBtn.addEventListener('click', (e) => {
+        submitBtn.addEventListener('click', async (e) => {
           e.preventDefault();
+          const emailInput = document.querySelector('input[type="email"]');
+          const passInput = document.querySelector('input[type="password"]');
+          const nameInput = document.querySelector('input[name*="name" i]') || document.querySelector('input[placeholder*="name" i]');
+          
+          if (emailInput && passInput && window.InvSyncDB) {
+            try {
+              await window.InvSyncDB.signUp(emailInput.value, passInput.value, {
+                fullName: nameInput ? nameInput.value : '',
+                role: localStorage.getItem('invsync_role') || 'admin'
+              });
+            } catch (err) {
+              console.warn('[InvSync] SignUp notice:', err.message);
+            }
+          }
           window.location.href = 'index.html';
         });
       }
     }
 
-    // 4. Complete Profile Page
     if (currentFile === 'profile.html') {
       const saveBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Save') || b.textContent.includes('Complete') || b.textContent.includes('Continue'));
       if (saveBtn) {
@@ -610,7 +834,6 @@
       }
     }
 
-    // 5. Forgot Password Page
     if (currentFile === 'forgotpassword.html') {
       const backLink = Array.from(document.querySelectorAll('a, button')).find(el => el.textContent.includes('Login') || el.textContent.includes('Sign In') || el.textContent.includes('Back'));
       if (backLink) {
@@ -620,14 +843,21 @@
 
       const resetBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Send') || b.textContent.includes('Reset') || b.textContent.includes('Submit'));
       if (resetBtn) {
-        resetBtn.addEventListener('click', (e) => {
+        resetBtn.addEventListener('click', async (e) => {
           e.preventDefault();
+          const emailInp = document.querySelector('input[type="email"]');
+          if (emailInp && window.InvSyncDB) {
+            try {
+              await window.InvSyncDB.resetPassword(emailInp.value);
+            } catch (err) {
+              console.warn('[InvSync] Password reset notice:', err.message);
+            }
+          }
           window.location.href = 'resetpassword.html';
         });
       }
     }
 
-    // 6. Reset Password Page
     if (currentFile === 'resetpassword.html') {
       const returnBtn = Array.from(document.querySelectorAll('a, button')).find(el => el.textContent.includes('Return to Login') || el.textContent.includes('Sign In'));
       if (returnBtn) {
@@ -636,7 +866,6 @@
       }
     }
 
-    // 7. Invoice Page Close Button
     if (currentFile === 'invoice.html') {
       const closeBtn = document.querySelector('button[aria-label="Close"]') ||
         Array.from(document.querySelectorAll('button')).find(b => b.innerHTML.includes('close'));

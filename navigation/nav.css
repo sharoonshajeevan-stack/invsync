@@ -248,3 +248,72 @@
   border-radius: 9999px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(125, 57, 235, 0.15);
 }
+
+/* Supabase Connection Modal & Badge */
+.inv-sb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.inv-sb-badge:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--nav-primary-dim);
+}
+
+.inv-sb-badge.connected {
+  border-color: rgba(197, 254, 50, 0.3);
+  color: var(--nav-secondary);
+}
+
+.inv-sb-badge.demo {
+  border-color: rgba(211, 187, 255, 0.3);
+  color: var(--nav-primary);
+}
+
+/* Supabase Settings Modal */
+#inv-supabase-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 2100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+}
+
+#inv-supabase-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.inv-sb-modal-box {
+  width: 100%;
+  max-width: 520px;
+  background: #141717;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(62, 207, 142, 0.15);
+  overflow: hidden;
+  transform: scale(0.95);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#inv-supabase-modal.open .inv-sb-modal-box {
+  transform: scale(1);
+}

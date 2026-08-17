@@ -239,6 +239,12 @@
     const roleLabel = document.getElementById('role-label');
     const roleIcon = document.getElementById('role-icon');
 
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const roleLabel = document.getElementById('role-label');
+    const roleIcon = document.getElementById('role-icon');
+    const submitBtn = document.getElementById('submit-btn');
+
     if (role === 'employee') {
         roleLabel.textContent = 'Signing in as Employee';
         roleIcon.textContent = 'badge';
@@ -249,12 +255,43 @@
         emailInput.placeholder = 'admin@invsync.pro';
     }
 
-    document.getElementById('signin-form').addEventListener('submit', function(e) {
+    document.getElementById('signin-form').addEventListener('submit', async function(e) {
         e.preventDefault();
-        if (role === 'employee') {
-            window.location.href = 'userdashboard.html';
-        } else {
-            window.location.href = 'admindashboard.html';
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        // Visual loading state
+        const originalBtnHTML = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+            <span class="flex items-center gap-2">
+                <span class="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                <span>Authenticating...</span>
+            </span>
+        `;
+
+        try {
+            if (window.InvSyncDB) {
+                await window.InvSyncDB.signIn(email, password);
+            }
+            if (role === 'employee') {
+                window.location.href = 'userdashboard.html';
+            } else {
+                window.location.href = 'admindashboard.html';
+            }
+        } catch (err) {
+            console.error('[InvSync] Auth Error:', err);
+            // Show error alert
+            let errBanner = document.getElementById('auth-error-banner');
+            if (!errBanner) {
+                errBanner = document.createElement('div');
+                errBanner.id = 'auth-error-banner';
+                errBanner.className = 'p-3 rounded-lg bg-error-container/20 border border-error/40 text-error text-xs mb-3 flex items-center gap-2';
+                document.getElementById('signin-form').prepend(errBanner);
+            }
+            errBanner.innerHTML = `<span class="material-symbols-outlined text-sm">error</span><span>${err.message || 'Authentication failed. Please check your credentials.'}</span>`;
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHTML;
         }
     });
 </script>
