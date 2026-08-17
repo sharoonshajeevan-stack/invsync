@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventory &amp; Asset Catalog - InvSync Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#121414",
+                        "on-primary": "#40008d",
+                        "on-tertiary-container": "#e5e5e5",
+                        "surface-container-high": "#282a2b",
+                        "on-primary-fixed": "#260059",
+                        "on-tertiary": "#303030",
+                        "secondary-fixed": "#bdf527",
+                        "primary": "#d3bbff",
+                        "primary-fixed-dim": "#d3bbff",
+                        "on-secondary-container": "#476000",
+                        "error-container": "#93000a",
+                        "surface-container": "#1e2020",
+                        "primary-container": "#7d39eb",
+                        "on-error": "#690005",
+                        "outline-variant": "#4a4455",
+                        "on-error-container": "#ffdad6",
+                        "outline": "#968da1",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#e2e2e2",
+                        "surface-container-low": "#1a1c1c",
+                        "on-background": "#e2e2e2",
+                        "tertiary-fixed": "#e2e2e2",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "tertiary": "#c6c6c6",
+                        "tertiary-container": "#666666",
+                        "secondary-fixed-dim": "#a3d800",
+                        "on-secondary": "#263500",
+                        "inverse-primary": "#752ee3",
+                        "surface-container-highest": "#333535",
+                        "secondary-container": "#aae100",
+                        "surface-bright": "#37393a",
+                        "on-primary-container": "#eddfff",
+                        "surface-dim": "#121414",
+                        "inverse-on-surface": "#2f3131",
+                        "surface-variant": "#333535",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "on-surface": "#e2e2e2",
+                        "secondary": "#c5fe32",
+                        "on-secondary-fixed-variant": "#394d00",
+                        "on-primary-fixed-variant": "#5b00c4",
+                        "primary-fixed": "#ebddff",
+                        "on-surface-variant": "#ccc3d8",
+                        "on-secondary-fixed": "#151f00",
+                        "surface-container-lowest": "#0c0f0f",
+                        "surface-tint": "#d3bbff",
+                        "background": "#121414"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "sm": "12px",
+                        "lg": "40px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "xl": "64px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-lg": ["Geist"],
+                        "body-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #08080C;
+            background-image: radial-gradient(circle at 50% 0%, rgba(125, 57, 235, 0.15), transparent 50%);
+            color: #e2e2e2;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-image: linear-gradient(to bottom right, rgba(255,255,255,0.2), rgba(255,255,255,0.01)) 1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .row-hover:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 2px solid #d3bbff;
+        }
+        .btn-primary {
+            background-color: #7d39eb;
+            color: white;
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 15px rgba(211, 187, 255, 0.3);
+        }
+        .input-glass {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #4a4455;
+            transition: all 0.2s ease;
+        }
+        .input-glass:focus {
+            border-color: #d3bbff;
+            box-shadow: 0 0 0 2px rgba(211, 187, 255, 0.2);
+            outline: none;
+        }
+        
+        /* Custom Scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.2); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1); 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.2); 
+        }
+    </style>
+    <link rel="stylesheet" href="navigation/nav.css"/>
+    <script src="navigation/nav.js" defer></script>
+</head>
+<body class="font-body-md text-on-surface antialiased overflow-x-hidden min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface w-[260px] h-screen fixed left-0 top-0 border-r border-outline-variant shadow-xl flex flex-col py-md px-sm z-50 hidden md:flex">
+<div class="mb-xl px-sm flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface">InvSync Pro</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Enterprise Control</p>
+</div>
+</div>
+<button class="mb-lg w-full py-3 rounded-lg btn-primary flex items-center justify-center gap-2 font-label-md scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+            Quick Scan
+        </button>
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-sm py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-sm py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+                Attendance
+            </a>
+<a class="flex items-center gap-3 px-sm py-3 rounded-lg text-primary font-bold border-l-4 border-primary bg-primary-container/10 text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 px-sm py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">group</span>
+                Users
+            </a>
+<a class="flex items-center gap-3 px-sm py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-sm py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Log out
+            </a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-[260px] flex flex-col min-h-screen relative">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-xl fixed top-0 right-0 w-full md:w-[calc(100%-260px)] z-40 border-b border-outline-variant flex justify-between items-center h-16 px-md shadow-sm">
+<div class="flex items-center gap-6 w-1/2">
+<div class="md:hidden text-headline-md font-headline-md font-black text-primary mr-4">InvSync</div>
+<div class="relative w-full max-w-md hidden sm:block focus-within:ring-2 focus-within:ring-primary/20 rounded-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-high border-none rounded-full py-2 pl-10 pr-4 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0" placeholder="Search serials, users..." type="text"/>
+</div>
+</div>
+<div class="hidden lg:flex items-center gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-all text-label-md font-label-md" href="#">Overview</a>
+<a class="text-primary border-b-2 border-primary pb-1 text-label-md font-label-md" href="#">Reports</a>
+<a class="text-on-surface-variant hover:text-primary transition-all text-label-md font-label-md" href="#">Analytics</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-secondary-fixed rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-all hidden sm:block">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="Manager Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCupdBLy_795woLAjQpdcr6-gEmuMwUI_hkk2UEs1Wg6zciGd_30aMDNFWpQy7CodiDDi3sx1Uu4hRI5cAnMPJ3vZQqIOXf0nWVqCyLwWqPGYBeTKFRUtCXmKNX6KxbxtNtdQpthD6b0JthFh0XAIPheqOiv80I6vSG8xC5MtyETV7lCzY16dsujGKZkYAXtYl6vNpkDQGYCV23VQuWXsJodWFHofqcUpglEwVZxQg2N27-HbqZHpP_Uw"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop mt-16 pt-lg flex flex-col gap-gutter max-w-[1600px] mx-auto w-full">
+<!-- Page Header & Actions -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+<div>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-surface">Asset Catalog</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Manage and track company inventory allocations.</p>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto">
+<button class="px-4 py-2 rounded-lg border border-secondary text-secondary hover:bg-secondary/10 transition-colors text-label-md font-label-md flex items-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export CSV
+                    </button>
+<button class="px-4 py-2 rounded-lg btn-primary text-label-md font-label-md flex items-center gap-2 whitespace-nowrap shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Add Stock
+                    </button>
+</div>
+</div>
+<!-- Stats Overview (Bento Style) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="glass-card rounded-xl p-md flex flex-col relative overflow-hidden">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-primary/20 blur-2xl rounded-full"></div>
+<span class="text-label-md font-label-md text-on-surface-variant mb-2">Total Assets</span>
+<div class="text-display-lg font-display-lg text-on-surface">1,248</div>
+<div class="mt-auto pt-4 flex items-center gap-2 text-label-sm font-label-sm text-secondary-fixed">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>+12 this week</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col relative overflow-hidden">
+<span class="text-label-md font-label-md text-on-surface-variant mb-2">Available</span>
+<div class="text-display-lg font-display-lg text-on-surface">342</div>
+<div class="mt-auto pt-4 flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant">
+<span>27% of total</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col relative overflow-hidden">
+<span class="text-label-md font-label-md text-on-surface-variant mb-2">Assigned</span>
+<div class="text-display-lg font-display-lg text-on-surface">885</div>
+<div class="mt-auto pt-4 flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant">
+<span>71% of total</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col relative overflow-hidden border border-error/30">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-error/20 blur-2xl rounded-full"></div>
+<span class="text-label-md font-label-md text-error mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">build</span>
+                        In Maintenance
+                    </span>
+<div class="text-display-lg font-display-lg text-on-surface">21</div>
+<div class="mt-auto pt-4 flex items-center gap-2 text-label-sm font-label-sm text-error">
+<span>Requires attention</span>
+</div>
+</div>
+</div>
+<!-- Main Content Area: Search/Filter & Table -->
+<div class="glass-panel rounded-xl flex flex-col flex-1 overflow-hidden mt-4">
+<!-- Toolbar -->
+<div class="p-md border-b border-outline-variant/50 flex flex-col md:flex-row gap-4 justify-between items-start md:items-center bg-surface/40">
+<div class="flex items-center gap-3 w-full md:w-auto">
+<div class="relative flex-1 md:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full input-glass rounded-lg py-2 pl-10 pr-4 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/50" placeholder="Search by serial, name, or assignee ID..." type="text"/>
+</div>
+<button class="p-2 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scrollbar">
+<button class="px-3 py-1.5 rounded-full bg-primary/20 text-primary border border-primary/30 text-label-sm font-label-sm whitespace-nowrap">All Categories</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-variant text-on-surface-variant hover:bg-surface-container-high border border-transparent text-label-sm font-label-sm whitespace-nowrap">Laptops</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-variant text-on-surface-variant hover:bg-surface-container-high border border-transparent text-label-sm font-label-sm whitespace-nowrap">Monitors</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-variant text-on-surface-variant hover:bg-surface-container-high border border-transparent text-label-sm font-label-sm whitespace-nowrap">Furniture</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<div class="absolute inset-0 bg-primary/5 pointer-events-none hidden"></div><table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/50 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider bg-surface/20">
+<th class="p-4 pl-md font-medium">Asset</th>
+<th class="p-4 font-medium">Serial Number</th>
+<th class="p-4 font-medium">Category</th>
+<th class="p-4 font-medium">Status</th>
+<th class="p-4 font-medium">Assignment</th>
+<th class="p-4 pr-md font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-body-md font-body-md divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="row-hover transition-colors group">
+<td class="p-4 pl-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/50 overflow-hidden shrink-0">
+<span class="material-symbols-outlined text-outline">laptop_mac</span>
+</div>
+<div>
+<div class="font-medium text-on-surface">MacBook Pro 16"</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">M2 Max, 32GB</div>
+</div>
+</div>
+</td>
+<td class="p-4 font-label-md text-on-surface-variant">SN-MAC-8821</td>
+<td class="p-4 text-on-surface-variant">Laptop</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-secondary-fixed/10 text-secondary-fixed border border-secondary-fixed/20">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+                                        Available
+                                    </span>
+</td>
+<td class="p-4 text-on-surface-variant">—</td>
+<td class="p-4 pr-md text-right">
+<button class="text-primary hover:text-primary-fixed bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-md text-label-sm font-label-sm transition-colors border border-primary/20 opacity-0 group-hover:opacity-100">
+                                        Assign
+                                    </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="row-hover transition-colors group bg-white/[0.02]">
+<td class="p-4 pl-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/50 overflow-hidden shrink-0">
+<span class="material-symbols-outlined text-outline">laptop_windows</span>
+</div>
+<div>
+<div class="font-medium text-on-surface">ThinkPad X1 Carbon</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">Gen 10, i7</div>
+</div>
+</div>
+</td>
+<td class="p-4 font-label-md text-on-surface-variant">SN-THK-4492</td>
+<td class="p-4 text-on-surface-variant">Laptop</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-primary/10 text-primary border border-primary/20">
+                                        Assigned
+                                    </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant text-[10px] flex items-center justify-center font-bold border border-outline-variant">SJ</div>
+<span class="text-on-surface text-sm">Sarah Jenkins (ID: 442)</span>
+</div>
+</td>
+<td class="p-4 pr-md text-right">
+<button class="text-on-surface-variant hover:text-on-surface p-1.5 rounded-md hover:bg-surface-variant transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="row-hover transition-colors group relative">
+<!-- Subtle glow for active selection simulation -->
+<td class="p-4 pl-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/50 overflow-hidden shrink-0">
+<span class="material-symbols-outlined text-outline">chair</span>
+</div>
+<div>
+<div class="font-medium text-on-surface">Herman Miller Aeron</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">Size B, Graphite</div>
+</div>
+</div>
+</td>
+<td class="p-4 font-label-md text-on-surface-variant">FN-CHR-0012</td>
+<td class="p-4 text-on-surface-variant">Furniture</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-error/10 text-error border border-error/20">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                        Maintenance
+                                    </span>
+</td>
+<td class="p-4 text-on-surface-variant">—</td>
+<td class="p-4 pr-md text-right">
+<button class="text-on-surface-variant hover:text-on-surface p-1.5 rounded-md hover:bg-surface-variant transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="row-hover transition-colors group bg-white/[0.02]">
+<td class="p-4 pl-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant/50 overflow-hidden shrink-0">
+<span class="material-symbols-outlined text-outline">monitor</span>
+</div>
+<div>
+<div class="font-medium text-on-surface">Dell UltraSharp 27"</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">U2723QE</div>
+</div>
+</div>
+</td>
+<td class="p-4 font-label-md text-on-surface-variant">SN-MON-9932</td>
+<td class="p-4 text-on-surface-variant">Monitor</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-secondary-fixed/10 text-secondary-fixed border border-secondary-fixed/20">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+                                        Available
+                                    </span>
+</td>
+<td class="p-4 text-on-surface-variant">—</td>
+<td class="p-4 pr-md text-right">
+<button class="text-primary hover:text-primary-fixed bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-md text-label-sm font-label-sm transition-colors border border-primary/20 opacity-0 group-hover:opacity-100">
+                                        Assign
+                                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-outline-variant/50 flex items-center justify-between bg-surface/20 text-label-sm font-label-sm text-on-surface-variant">
+<div>Showing 1 to 4 of 1,248 entries</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-variant disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary/20 text-primary font-medium">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-variant">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-variant">3</button>
+<span class="px-1">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-variant">125</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-variant">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InvSync Pro - Account Setup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#690005",
+                      "primary-fixed": "#ebddff",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed": "#bdf527",
+                      "primary-fixed-dim": "#d3bbff",
+                      "outline-variant": "#4a4455",
+                      "surface": "#121414",
+                      "on-tertiary-container": "#e5e5e5",
+                      "surface-bright": "#37393a",
+                      "surface-container": "#1e2020",
+                      "on-tertiary": "#303030",
+                      "surface-dim": "#121414",
+                      "on-secondary": "#263500",
+                      "inverse-on-surface": "#2f3131",
+                      "surface-container-low": "#1a1c1c",
+                      "surface-container-high": "#282a2b",
+                      "on-surface-variant": "#ccc3d8",
+                      "secondary": "#c5fe32",
+                      "error": "#ffb4ab",
+                      "on-tertiary-fixed-variant": "#474747",
+                      "on-primary": "#40008d",
+                      "error-container": "#93000a",
+                      "inverse-primary": "#752ee3",
+                      "secondary-container": "#aae100",
+                      "primary-container": "#7d39eb",
+                      "surface-container-lowest": "#0c0f0f",
+                      "on-surface": "#e2e2e2",
+                      "surface-container-highest": "#333535",
+                      "secondary-fixed-dim": "#a3d800",
+                      "on-primary-container": "#eddfff",
+                      "on-secondary-container": "#476000",
+                      "tertiary-fixed-dim": "#c6c6c6",
+                      "on-primary-fixed-variant": "#5b00c4",
+                      "tertiary-fixed": "#e2e2e2",
+                      "tertiary-container": "#666666",
+                      "outline": "#968da1",
+                      "tertiary": "#c6c6c6",
+                      "on-primary-fixed": "#260059",
+                      "surface-variant": "#333535",
+                      "on-background": "#e2e2e2",
+                      "primary": "#d3bbff",
+                      "background": "#121414",
+                      "on-secondary-fixed-variant": "#394d00",
+                      "surface-tint": "#d3bbff",
+                      "inverse-surface": "#e2e2e2",
+                      "on-tertiary-fixed": "#1b1b1b",
+                      "on-secondary-fixed": "#151f00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "64px",
+                      "sm": "12px",
+                      "md": "24px",
+                      "xs": "4px",
+                      "margin-mobile": "16px",
+                      "base": "8px",
+                      "margin-desktop": "32px",
+                      "gutter": "24px",
+                      "lg": "40px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Geist"
+                      ],
+                      "display-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-md": [
+                              "JetBrains Mono"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg-mobile": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Geist"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #08080C;
+            background-image: radial-gradient(circle at 50% 0%, rgba(125, 57, 235, 0.1) 0%, transparent 50%),
+                              linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px),
+                              linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top-color: rgba(255, 255, 255, 0.15);
+            border-left-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .input-glass {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .input-glass:focus {
+            border-color: #7d39eb;
+            box-shadow: 0 0 0 2px rgba(125, 57, 235, 0.2);
+            outline: none;
+        }
+
+        .btn-primary {
+            background: #7d39eb;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(125, 57, 235, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            border: 1px solid #c5fe32;
+            color: #c5fe32;
+            transition: all 0.3s ease;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(197, 254, 50, 0.1);
+        }
+
+        /* Custom Scrollbar for dropdowns if needed */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.2);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.2);
+        }
+    </style>
+    <link rel="stylesheet" href="navigation/nav.css"/>
+    <script src="navigation/nav.js" defer></script>
+</head>
+<body class="text-on-surface font-body-md antialiased min-h-screen flex items-center justify-center p-margin-mobile md:p-margin-desktop">
+<!-- Intent: Transactional/Onboarding page, Navigation Shell Suppressed as per rule -->
+<main class="w-full max-w-2xl">
+<!-- Logo Header -->
+<div class="text-center mb-10">
+<h1 class="text-headline-md font-headline-md font-black text-primary tracking-tight">InvSync Pro</h1>
+<p class="text-on-surface-variant text-body-md font-body-md mt-2">Enterprise Control &amp; Logistics</p>
+</div>
+<!-- Glass Container -->
+<div class="glass-panel rounded-xl p-md md:p-lg relative overflow-hidden">
+<!-- Background Glows -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[80px] -z-10 pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-48 h-48 bg-secondary/5 rounded-full blur-[60px] -z-10 pointer-events-none"></div>
+<!-- Stepper -->
+<div class="mb-8">
+<div class="flex items-center justify-between relative z-10">
+<!-- Step 1 (Active) -->
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-label-md font-bold shadow-[0_0_15px_rgba(125,57,235,0.4)]">
+                            1
+                        </div>
+<span class="mt-2 text-label-sm font-label-sm text-primary">Details</span>
+</div>
+<!-- Connector -->
+<div class="flex-1 h-[2px] bg-outline-variant mx-4 relative">
+<div class="absolute top-0 left-0 h-full w-0 bg-primary transition-all duration-500" id="progress-bar"></div>
+</div>
+<!-- Step 2 (Pending) -->
+<div class="flex flex-col items-center opacity-50">
+<div class="w-10 h-10 rounded-full border border-outline-variant bg-surface flex items-center justify-center text-on-surface font-label-md font-bold">
+                            2
+                        </div>
+<span class="mt-2 text-label-sm font-label-sm text-on-surface-variant">Permissions</span>
+</div>
+</div>
+</div>
+<!-- Header -->
+<div class="mb-8 border-b border-white/5 pb-4">
+<h2 class="text-headline-md font-headline-md text-on-surface">Account Setup</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Configure your enterprise profile to access the mission control.</p>
+</div>
+<!-- Form -->
+<form action="#" class="space-y-6" method="POST">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Employee ID -->
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-2" for="employee_id">Employee ID</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">badge</span>
+<input class="input-glass w-full rounded-lg py-2.5 pl-10 pr-3 text-on-surface font-body-md placeholder:text-outline" id="employee_id" name="employee_id" placeholder="e.g. EMP-9021" type="text"/>
+</div>
+</div>
+<!-- Department Dropdown -->
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-2" for="department">Department</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">domain</span>
+<select class="input-glass w-full rounded-lg py-2.5 pl-10 pr-10 text-on-surface font-body-md appearance-none" id="department" name="department">
+<option class="bg-surface" disabled="" selected="" value="">Select Department</option>
+<option class="bg-surface" value="logistics">Logistics &amp; Supply</option>
+<option class="bg-surface" value="warehouse">Warehouse Operations</option>
+<option class="bg-surface" value="hr">Human Resources</option>
+<option class="bg-surface" value="it">IT Infrastructure</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Designation -->
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-2" for="designation">Designation</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">work</span>
+<input class="input-glass w-full rounded-lg py-2.5 pl-10 pr-3 text-on-surface font-body-md placeholder:text-outline" id="designation" name="designation" placeholder="e.g. Senior Inventory Analyst" type="text"/>
+</div>
+</div>
+<!-- Manager Assignment -->
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-2" for="manager">Reporting Manager</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px] group-focus-within:text-primary transition-colors">person_search</span>
+<input class="input-glass w-full rounded-lg py-2.5 pl-10 pr-3 text-on-surface font-body-md placeholder:text-outline" id="manager" name="manager" placeholder="Search by name or ID" type="text"/>
+<!-- Suggestion Dropdown (Visual Only for UI) -->
+<div class="absolute left-0 right-0 top-full mt-2 glass-panel rounded-lg shadow-2xl hidden group-focus-within:block z-20">
+<ul class="py-2">
+<li class="px-4 py-2 hover:bg-white/5 cursor-pointer flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-bright flex items-center justify-center">
+<span class="text-label-sm font-label-sm text-primary">SC</span>
+</div>
+<div>
+<div class="text-body-md font-body-md text-on-surface">Sarah Connor</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Director of Logistics</div>
+</div>
+</li>
+<li class="px-4 py-2 hover:bg-white/5 cursor-pointer flex items-center gap-3 border-t border-white/5">
+<div class="w-8 h-8 rounded-full bg-surface-bright flex items-center justify-center">
+<span class="text-label-sm font-label-sm text-primary">JD</span>
+</div>
+<div>
+<div class="text-body-md font-body-md text-on-surface">John Doe</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Warehouse Manager</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<p class="text-[12px] text-outline mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                        This determines your primary workflow approval chain.
+                    </p>
+</div>
+<!-- Actions -->
+<div class="pt-6 border-t border-white/5 flex justify-end gap-4 mt-8">
+<button class="btn-ghost px-6 py-2.5 rounded-lg font-label-md text-label-md flex items-center gap-2" type="button">
+                        Cancel
+                    </button>
+<button class="btn-primary px-6 py-2.5 rounded-lg font-label-md text-label-md flex items-center gap-2" type="submit">
+                        Next Step
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Footer -->
+<div class="mt-8 text-center">
+<p class="text-label-sm font-label-sm text-outline">Need help? Contact <a class="text-secondary hover:underline" href="#">IT Support</a></p>
+</div>
+</main>
+<script>
+        // Simple script to animate progress bar on load to show it's active
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.getElementById('progress-bar').style.width = '50%';
+            }, 300);
+        });
+    </script>
+</body></html>

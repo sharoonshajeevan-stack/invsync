@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Invoice Details - InvSync Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#e2e2e2",
+                        "surface-bright": "#37393a",
+                        "secondary": "#c5fe32",
+                        "on-secondary-fixed": "#151f00",
+                        "on-surface": "#e2e2e2",
+                        "outline-variant": "#4a4455",
+                        "secondary-fixed-dim": "#a3d800",
+                        "surface-container-highest": "#333535",
+                        "on-secondary-fixed-variant": "#394d00",
+                        "secondary-fixed": "#bdf527",
+                        "on-secondary-container": "#476000",
+                        "primary-container": "#7d39eb",
+                        "surface-variant": "#333535",
+                        "surface-container-low": "#1a1c1c",
+                        "tertiary": "#c6c6c6",
+                        "inverse-surface": "#e2e2e2",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "error": "#ffb4ab",
+                        "surface-container-high": "#282a2b",
+                        "outline": "#968da1",
+                        "surface-container-lowest": "#0c0f0f",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-tertiary": "#303030",
+                        "on-secondary": "#263500",
+                        "primary-fixed-dim": "#d3bbff",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "on-error": "#690005",
+                        "background": "#121414",
+                        "on-primary-fixed-variant": "#5b00c4",
+                        "on-primary": "#40008d",
+                        "surface": "#121414",
+                        "surface-tint": "#d3bbff",
+                        "on-primary-fixed": "#260059",
+                        "primary": "#d3bbff",
+                        "inverse-primary": "#752ee3",
+                        "on-primary-container": "#eddfff",
+                        "surface-container": "#1e2020",
+                        "on-surface-variant": "#ccc3d8",
+                        "inverse-on-surface": "#2f3131",
+                        "primary-fixed": "#ebddff",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "on-tertiary-container": "#e5e5e5",
+                        "error-container": "#93000a",
+                        "surface-dim": "#121414",
+                        "secondary-container": "#aae100",
+                        "tertiary-container": "#666666"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "margin-mobile": "16px",
+                        "lg": "40px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "base": "8px",
+                        "margin-desktop": "32px",
+                        "xs": "4px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #08080C;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.05"/%3E%3C/svg%3E');
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .glow-accent {
+            position: relative;
+        }
+        .glow-accent::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(125,57,235,0.15) 0%, rgba(125,57,235,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+    </style>
+    <link rel="stylesheet" href="navigation/nav.css"/>
+    <script src="navigation/nav.js" defer></script>
+</head>
+<body class="text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- Top Navigation (Suppressed for focused Invoice context, but header retained for branding) -->
+<header class="w-full flex justify-between items-center h-16 px-md bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-headline-md font-headline-md font-black text-primary tracking-tight">InvSync Pro</span>
+</div>
+<div class="flex items-center gap-sm">
+<button aria-label="Close" class="text-on-surface-variant hover:text-primary transition-all p-2 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow w-full max-w-5xl mx-auto px-margin-mobile md:px-margin-desktop py-lg flex flex-col gap-md">
+<!-- Action Bar -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-sm mb-sm">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-background">Invoice Details</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-xs">Asset Purchase Documentation</p>
+</div>
+<div class="flex gap-sm w-full md:w-auto">
+<button class="flex-1 md:flex-none flex items-center justify-center gap-xs px-md py-sm rounded border border-secondary text-secondary hover:bg-secondary/10 transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                    Print
+                </button>
+<button class="flex-1 md:flex-none flex items-center justify-center gap-xs px-md py-sm rounded bg-primary-container text-on-primary-container hover:shadow-[0_0_15px_rgba(125,57,235,0.4)] transition-all font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Download PDF
+                </button>
+</div>
+</div>
+<!-- Invoice Paper / Glass Container -->
+<article class="glass-panel rounded-xl p-md md:p-xl relative overflow-hidden shadow-2xl">
+<!-- Decorative Background Element -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] -z-10 -translate-y-1/2 translate-x-1/4"></div>
+<!-- Invoice Header -->
+<div class="flex flex-col md:flex-row justify-between items-start border-b border-white/10 pb-lg mb-lg gap-lg">
+<div class="flex flex-col gap-xs">
+<div class="flex items-center gap-xs mb-sm">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-headline-lg font-headline-lg font-black text-primary tracking-tight leading-none">InvSync Pro</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest">Enterprise Control</p>
+</div>
+<div class="flex flex-col md:items-end gap-xs w-full md:w-auto text-left md:text-right">
+<h2 class="text-headline-lg font-headline-lg text-on-background mb-xs">INVOICE</h2>
+<div class="flex justify-between md:justify-end gap-lg w-full md:w-auto">
+<span class="text-on-surface-variant font-label-md text-label-md">Invoice #</span>
+<span class="text-on-background font-label-md text-label-md">INV-2023-001</span>
+</div>
+<div class="flex justify-between md:justify-end gap-lg w-full md:w-auto">
+<span class="text-on-surface-variant font-label-md text-label-md">Date</span>
+<span class="text-on-background font-label-md text-label-md">Oct 24, 2023</span>
+</div>
+<div class="flex justify-between md:justify-end gap-lg w-full md:w-auto mt-xs">
+<span class="text-on-surface-variant font-label-md text-label-md self-center">Status</span>
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary/20 border border-primary/50 text-primary font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            PAID
+                        </span>
+</div>
+</div>
+</div>
+<!-- Billing Info Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg mb-xl">
+<!-- From -->
+<div class="flex flex-col gap-xs">
+<h3 class="text-label-md font-label-md text-on-surface-variant uppercase mb-xs">Billed From (Supplier)</h3>
+<p class="text-body-lg font-body-lg text-on-background font-medium">TechHardware Corp</p>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+                        1200 Silicon Avenue, Suite 400<br/>
+                        San Jose, CA 95110<br/>
+                        United States<br/>
+                        VAT: US847291048
+                    </p>
+<p class="text-body-md font-body-md text-on-surface-variant mt-xs">
+                        sales@techhardware.corp<br/>
+                        +1 (555) 019-8372
+                    </p>
+</div>
+<!-- To -->
+<div class="flex flex-col gap-xs">
+<h3 class="text-label-md font-label-md text-on-surface-variant uppercase mb-xs">Billed To (Organization)</h3>
+<p class="text-body-lg font-body-lg text-on-background font-medium">InvSync Enterprise</p>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+                        450 Logistics Parkway<br/>
+                        Chicago, IL 60601<br/>
+                        United States<br/>
+                        Department: IT Infrastructure
+                    </p>
+<p class="text-body-md font-body-md text-on-surface-variant mt-xs">
+                        procurement@invsync.pro<br/>
+                        +1 (555) 832-1100
+                    </p>
+</div>
+</div>
+<!-- Line Items Table -->
+<div class="w-full overflow-x-auto mb-xl rounded-lg border border-white/5">
+<table class="w-full text-left border-collapse min-w-[700px]">
+<thead>
+<tr class="border-b border-white/10 bg-surface-container-low/50">
+<th class="py-sm px-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-medium">Description</th>
+<th class="py-sm px-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-medium">Serial Number</th>
+<th class="py-sm px-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-medium text-center">Qty</th>
+<th class="py-sm px-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-medium text-right">Unit Price</th>
+<th class="py-sm px-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider font-medium text-right">Total</th>
+</tr>
+</thead>
+<tbody class="text-body-md font-body-md">
+<tr class="border-b border-white/5 bg-white/[0.02] hover:bg-white/[0.08] transition-colors group">
+<td class="py-md px-md relative">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="text-on-background font-medium">Dell PowerEdge R750 Server</span>
+</td>
+<td class="py-md px-md text-on-surface-variant font-label-md">SN-99827-A1</td>
+<td class="py-md px-md text-on-surface-variant text-center">2</td>
+<td class="py-md px-md text-on-surface-variant text-right font-label-md">$4,250.00</td>
+<td class="py-md px-md text-on-background text-right font-label-md">$8,500.00</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/[0.08] transition-colors group">
+<td class="py-md px-md relative">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="text-on-background font-medium">Cisco Catalyst 9300 Switch</span>
+</td>
+<td class="py-md px-md text-on-surface-variant font-label-md">CS-44321-B2</td>
+<td class="py-md px-md text-on-surface-variant text-center">1</td>
+<td class="py-md px-md text-on-surface-variant text-right font-label-md">$2,800.00</td>
+<td class="py-md px-md text-on-background text-right font-label-md">$2,800.00</td>
+</tr>
+<tr class="border-b border-white/5 bg-white/[0.02] hover:bg-white/[0.08] transition-colors group">
+<td class="py-md px-md relative">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="text-on-background font-medium">APC Smart-UPS 1500VA</span>
+</td>
+<td class="py-md px-md text-on-surface-variant font-label-md">UP-11209-C3</td>
+<td class="py-md px-md text-on-surface-variant text-center">3</td>
+<td class="py-md px-md text-on-surface-variant text-right font-label-md">$650.00</td>
+<td class="py-md px-md text-on-background text-right font-label-md">$1,950.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Totals Section -->
+<div class="flex flex-col md:flex-row justify-between items-end gap-lg pt-sm">
+<!-- Notes / terms (left aligned) -->
+<div class="w-full md:w-1/2 text-body-md font-body-md text-on-surface-variant bg-surface-container-low/30 p-sm rounded border border-white/5">
+<p class="font-medium text-on-background mb-xs">Payment Terms: Net 30</p>
+<p class="text-sm">Please include the invoice number on your check or wire transfer. Assets recorded in inventory system upon payment confirmation.</p>
+</div>
+<!-- Calculation (right aligned) -->
+<div class="w-full md:w-1/3 flex flex-col gap-sm">
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Subtotal</span>
+<span class="text-on-background font-label-md text-label-md">$13,250.00</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md">
+<span class="text-on-surface-variant">Tax (8.5%)</span>
+<span class="text-on-background font-label-md text-label-md">$1,126.25</span>
+</div>
+<div class="flex justify-between items-center pt-sm border-t border-white/10 mt-xs glow-accent">
+<span class="text-headline-md font-headline-md text-on-background font-bold">Grand Total</span>
+<span class="text-display-lg font-display-lg text-primary font-bold tracking-tight">$14,376.25</span>
+</div>
+</div>
+</div>
+<!-- Footer / Verification -->
+<div class="mt-xl pt-lg border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-md">
+<div class="flex items-center gap-md">
+<!-- Placeholder for QR Code using gradient -->
+<div aria-label="Verification QR Code" class="w-20 h-20 bg-surface-bright rounded border border-white/20 p-1 flex items-center justify-center relative overflow-hidden">
+<div class="w-full h-full bg-[repeating-conic-gradient(theme(colors.outline-variant)_0_25%,transparent_0_50%)] bg-[length:8px_8px] opacity-70"></div>
+<div class="absolute inset-2 bg-[repeating-conic-gradient(theme(colors.on-background)_0_25%,transparent_0_50%)] bg-[length:4px_4px]"></div>
+<div class="absolute inset-6 bg-surface-bright border border-white/20 flex items-center justify-center rounded-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-label-md font-label-md text-on-background font-medium">Scan to Verify</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Digital Signature: 8f9a...2b4c</span>
+</div>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant text-center sm:text-right">
+                    Thank you for your business.<br/>
+                    Generated by InvSync Pro v2.4
+                </p>
+</div>
+</article>
+</main>
+</body></html>
